@@ -33,6 +33,3 @@ dist/
 
 # ---- Pytest ----
 .pytest_cache/
-
-# Paper
-_paper/
