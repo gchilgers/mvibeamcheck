@@ -9,7 +9,7 @@ would make the distributed example configuration invalid.
 from pathlib import Path
 import tomllib
 
-from mvi_beamcheck.config import BeamCheckConfig
+from mvibeamcheck.config import BeamCheckConfig
 
 def test_example_config_parses_to_beamcheck_config():
     # --- locate file ---

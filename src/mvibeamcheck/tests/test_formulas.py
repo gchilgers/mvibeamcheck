@@ -5,7 +5,7 @@ These tests verify that the implemented formulas match their mathematical
 definitions.
 """
 
-from mvi_beamcheck.formulas import compute_output_deviation, compute_flatness, compute_beam_quality_deviation
+from mvibeamcheck.formulas import compute_output_deviation, compute_flatness, compute_beam_quality_deviation
 
 def test_output_deviation_formula():
     output_response = 2274400.81656049

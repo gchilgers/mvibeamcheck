@@ -17,7 +17,7 @@ import csv
 import tomllib
 from pydicom import dcmread
 
-from mvi_beamcheck import MVIBeamCheck
+from mvibeamcheck import MVIBeamCheck
 
 
 # --- locate project root ---

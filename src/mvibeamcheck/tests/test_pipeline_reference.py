@@ -14,7 +14,7 @@ from pathlib import Path
 from pydicom import dcmread
 import tomllib
 
-from mvi_beamcheck import MVIBeamCheck
+from mvibeamcheck import MVIBeamCheck
 
 ROOT = Path(__file__).resolve().parents[1]
 

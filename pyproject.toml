@@ -3,9 +3,9 @@ requires = ["setuptools"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "mvi-beamcheck"
+name = "mvibeamcheck"
 
-version = "0.1.3"
+version = "0.2"
 description = "Imager-based beam output and X-ray quality measurements for a 1.5T MRI-linac"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -33,7 +33,7 @@ package-dir = {"" = "src"}
 where = ["src"]
 
 [tool.setuptools.package-data]
-mvi_beamcheck = [
+mvibeamcheck = [
 "config/*.toml",
 "examples/*.py",
 "tests/*.py",
@@ -41,6 +41,6 @@ mvi_beamcheck = [
 ]
 
 [project.urls]
-repository =  "https://github.com/gchilgers/mvi_beamcheck"
-documentation = "https://github.com/gchilgers/mvi_beamcheck/blob/master/README.md"
+repository =  "https://github.com/gchilgers/mvibeamcheck"
+documentation = "https://github.com/gchilgers/mvibeamcheck/blob/master/README.md"
 

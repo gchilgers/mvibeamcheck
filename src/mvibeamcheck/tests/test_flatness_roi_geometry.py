@@ -25,8 +25,8 @@ from pathlib import Path
 import tomllib
 from pydicom import dcmread
 
-from mvi_beamcheck import MVIBeamCheck
-from mvi_beamcheck.beamcheck import FLATNESS_ROIS
+from mvibeamcheck import MVIBeamCheck
+from mvibeamcheck.beamcheck import FLATNESS_ROIS
 
 import pytest
 

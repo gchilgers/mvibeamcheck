@@ -12,7 +12,7 @@ from pathlib import Path
 import tomllib
 from pydicom import dcmread
 
-from mvi_beamcheck import MVIBeamCheck
+from mvibeamcheck import MVIBeamCheck
 
 
 # --- locate project root ---

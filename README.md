@@ -2,7 +2,7 @@
 A Python package for calculating beam output and X-ray beam quality of a 1.5 T MRI-linac from images acquired with its on-board megavoltage imager (MVI) [1, 2].
 
 ## Quick start
-Install the latest release: `pip install git+https://github.com/gchilgers/mvi_beamcheck.git@v0.1.3`.  
+Install the latest release: `pip install git+https://github.com/gchilgers/mvibeamcheck.git@v0.1.3`.  
 A complete working example is provided in `/examples/basic_usage.py`.
 
 ## Configuration
