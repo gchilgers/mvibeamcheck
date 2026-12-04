@@ -1,12 +1,12 @@
 ## Overview
-A Python package for calculating beam output and X-ray beam quality of a 1.5 T MRI-linac from images acquired with its on-board megavoltage imager (MVI) [1, 2].
+A Python package for measuring beam output and X-ray beam quality of a 1.5 T MRI-linac from images acquired with its on-board megavoltage imager (MVI) [1, 2].
 
 ## Quick start
 Install the latest release: `pip install git+https://github.com/gchilgers/mvibeamcheck.git@v0.1.3`.  
 A complete working example is provided in `/examples/basic_usage.py`.
 
 ## Configuration
-MVIBeamCheck requires a machine-specific configuration file containing the parameters for output and X-ray beam quality calculations. Users should create their own based on `example.toml`. 
+An MRI-linac-specific configuration file containing the parameters for output and X-ray beam quality calculations. Users should create their own based on `example.toml`. 
 
 **Note:**  
 *The file `example.toml` should not be modified as it is used by the test suite.*
@@ -14,7 +14,7 @@ MVIBeamCheck requires a machine-specific configuration file containing the param
 ## Methodology
 
 ### Pixel discretization
-`MVIBeamCheck` does not perform subpixel ROI placement. Fractional pixel information in both the vendor-reported beam center and the calculated ROI offsets is rounded to the nearest pixel, resulting in ROI centers defined on the image pixel grid. Consequently, the discretized beam center may differ from the vendor-reported beam center by up to 0.5 pixel (~0.1 mm at isocenter) along each axis in the worst case. For off-axis ROIs, the independent rounding of both the beam center and the ROI offset may result in a displacement of up to 1 pixel (~0.2 mm at isocenter) along each axis relative to the corresponding continuous position. ROI sizes are defined directly in integer pixels and therefore do not introduce additional discretization uncertainty. In practice, the impact on the measured signal is negligible because the analysis ROIs are substantially larger than a single pixel.
+Subpixel ROI placement is not performed. Fractional pixel information in both the vendor-reported beam center and the calculated ROI offsets is rounded to the nearest pixel, resulting in ROI centers defined on the image pixel grid. Consequently, the discretized beam center may differ from the vendor-reported beam center by up to 0.5 pixel (~0.1 mm at isocenter) along each axis in the worst case. For off-axis ROIs, the independent rounding of both the beam center and the ROI offset may result in a displacement of up to 1 pixel (~0.2 mm at isocenter) along each axis relative to the corresponding continuous position. ROI sizes are defined directly in integer pixels and therefore do not introduce additional discretization uncertainty. In practice, the impact on the measured signal is negligible because the analysis ROIs are substantially larger than a single pixel.
 
 **Note:**   
 *For clarity, pixel coordinates in this section are presented as `(column, row)`.* 
@@ -27,7 +27,7 @@ The vendor defines the first pixel as (1, 1), whereas the exported 'RTImage' use
 ```text
 (512.837, 650.785) → (511.837, 649.785)
 ```
-`MVIBeamCheck` then rounds the converted beam center coordinates to the nearest image pixel:
+Then, the converted beam center coordinates are rounded to the nearest image pixel:
 ```text
 (511.837, 649.785) → (512, 650)
 ```
@@ -45,7 +45,6 @@ For each ROI, the response is calculated as the arithmetic mean of the individua
 ## Test suite
 
 The test suite (`tests/`) combines unit and integration tests to verify configuration parsing, formula implementations, end-to-end processing, and ROI geometry.
-
 
 ### Configuration parsing
 
