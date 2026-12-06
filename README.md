@@ -1,5 +1,5 @@
 ## Overview
-The open-source Python package `mvibeamcheck` implements previously published methods to calculate beam output and X-ray beam quality deviations from images acquired with the onboard megavoltage imager (MVI) of the Unity 1.5 T MRI-linac (Elekta, Stockholm, Sweden) [1, 2]. The package provides a lightweight, documented, and tested reference implementation of these methods, allowing medical physicists to apply them to their own measurement data.
+The open-source Python package `mvibeamcheck` implements previously published methods to calculate beam output and X-ray beam quality deviations from images acquired with the on-board megavoltage imager (MVI) of the Unity 1.5 T MRI-linac (Elekta, Stockholm, Sweden) [1, 2]. The package provides a lightweight, documented, and tested reference implementation of these methods, allowing medical physicists to apply them to their own measurement data.
 
 1.  [Hilgers et al., Phys Imaging Radiat Oncol 2023;**25**:100411](https://doi.org/10.1016/j.phro.2023.100411).
 2.  [Hilgers et al., Phys Imaging Radiat Oncol 2026;**37**:100930](https://doi.org/10.1016/j.phro.2026.100930).
