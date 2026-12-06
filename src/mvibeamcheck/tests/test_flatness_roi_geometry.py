@@ -2,17 +2,15 @@
 Tests for flatness ROI geometry.
 
 The synthetic RTIMAGE test pattern is constructed such that:
-- The CAX region consists entirely of saturated pixels (65535), which are
-  converted to NaN in the response matrix.
+- The CAX region is encoded to yield an exact response value of 50000.
 - The off-axis regions D1-D4 are encoded to yield exact response values of
   10000, 20000, 30000, and 40000, respectively.
 - The pixel factor (0021,1002) is set to 1.0 to avoid scaling and potential
   floating-point rounding effects, allowing exact equality assertions.
 
 These tests verify:
+- Correct assignment of the CAX ROI.
 - Correct assignment of the off-axis ROIs (D1-D4) to the intended quadrants.
-- Complete overlap of the CAX ROI with a central masked region of identical
-  dimensions.
 - Identical ROI dimensions for the CAX and off-axis flatness ROIs.
 
 These tests do not verify:
