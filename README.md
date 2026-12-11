@@ -30,7 +30,7 @@ The machine geometry file of the individual Unity MRI-linac contains the vendor-
 ```text
 mean_isocenter_pixel = [512.837, 650.785]
 ```
-The vendor uses 1-based indexing, with the first pixel defined as (1, 1), whereas the image array obtained from the exported DICOM RTIMAGE data uses 0-based indexing, with the first pixel at (0, 0). During processing, the coordinates are therefore converted from 1-based to 0-based indexing:
+The vendor uses 1-based indexing, with the first pixel defined as (1, 1), whereas the image array obtained from the exported DICOM-RT Image object uses 0-based indexing, with the first pixel at (0, 0). During processing, the coordinates are therefore converted from 1-based to 0-based indexing:
 ```text
 (512.837, 650.785) → (511.837, 649.785)
 ```
@@ -63,11 +63,11 @@ The formula implementations for calculating the output deviation, flatness, and 
 
 ### Flatness ROI geometry
 
-Flatness ROI geometry tests use a synthetic DICOM RTIMAGE test pattern (`tests/data/rtimg_test_pattern.dcm`) to verify the placement and dimensions of the central and off-axis flatness ROIs.
+Flatness ROI geometry tests use a synthetic DICOM-RT Image object with a dedicated test pattern (`tests/data/rtimg_test_pattern.dcm`) to verify the placement and dimensions of the central and off-axis flatness ROIs.
 
 ### End-to-end pipeline
 
-Pipeline tests process a representative DICOM RTIMAGE file (`tests/data/rtimg_example_anon.dcm`)
+Pipeline tests process a representative DICOM-RT Image object (`tests/data/rtimg_example_anon.dcm`)
 using the example configuration and compare the computed results against known
 reference values.
 
