@@ -3,10 +3,10 @@ mean_isocenter_pixel = [512.837, 650.785]
 # As defined in the machine geometry file; do not convert to 0-based indexing.
 
 [output]
-crosscal_response = 2280230.690419       
+crosscal_response = 2280204.766558       
 # Panel response in the output ROI during cross-calibration (-)
 
-crosscal_output = 1.005965
+crosscal_output = 1.006150
 # Output measured in water during cross-calibration (cGy/MU)
 
 target_output = 1.000000               
