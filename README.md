@@ -8,8 +8,10 @@ The open-source Python package `mvibeamcheck` implements previously published me
 This software is intended for research purposes only. It has not been validated for clinical use and is not intended to support clinical decision-making. The software is provided as is, without warranty.
 
 ## Quick start
-The package is currently under development. The source code is available in this repository, with installation instructions to follow in a future release.
-
+Install `mvibeamcheck` from GitHub:
+```text
+python -m pip install git+https://github.com/gchilgers/mvibeamcheck.git@v1.0.0
+```
 A complete working example is provided in `/examples/basic_usage.py`.
 
 ## Configuration

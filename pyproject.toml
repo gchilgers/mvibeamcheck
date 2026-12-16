@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "mvibeamcheck"
 
-version = "0.2"
+version = "1.0.0"
 description = "Imager-based beam output and X-ray quality measurements for a 1.5T MRI-linac"
 readme = "README.md"
 requires-python = ">=3.12"
