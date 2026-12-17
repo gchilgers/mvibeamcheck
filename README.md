@@ -12,10 +12,10 @@ Install `mvibeamcheck` from GitHub:
 ```text
 python -m pip install git+https://github.com/gchilgers/mvibeamcheck.git@v1.0.0
 ```
-A complete working example is provided in `/examples/basic_usage.py`.
+A complete working example is provided in `src/mvibeamcheck/examples/basic_usage.py`.
 
 ## Configuration
-The configuration file contains calculation parameters specific to an individual Unity MRI-linac. Users should create their own configuration file based on `config/example.toml`, as indicated in `examples/basic_usage.py`.
+The configuration file contains calculation parameters specific to an individual Unity MRI-linac. Users should create their own configuration file based on `src/mvibeamcheck/config/example.toml`, as indicated in `src/mvibeamcheck/examples/basic_usage.py`.
 
 **Note:**  
 *The file `example.toml` should not be modified as it is used by the test suite.*
@@ -53,11 +53,21 @@ For each ROI, the response is calculated as the arithmetic mean of the individua
 
 ## Test suite
 
-The test suite (`tests/`) combines unit and integration tests to verify configuration parsing, formula implementations, end-to-end processing, and ROI geometry.
+The test suite (`src/mvibeamcheck/tests/`) combines unit and integration tests to verify configuration parsing, formula implementations, end-to-end processing, and ROI geometry. It requires `pytest`, which is not included among the package's runtime dependencies. Install it using:
+
+```powershell
+python -m pip install pytest
+```
+
+Run the tests from the repository root:
+
+```powershell
+python -m pytest
+```
 
 ### Configuration parsing
 
-The configuration parsing test verifies that `config/example.toml` can be successfully parsed into a `BeamCheckConfig` object.
+The configuration parsing test verifies that `src/mvibeamcheck/config/example.toml` can be successfully parsed into a `BeamCheckConfig` object.
 
 ### Formula implementations
 
@@ -65,11 +75,11 @@ The formula implementations for calculating the output deviation, flatness, and 
 
 ### Flatness ROI geometry
 
-Flatness ROI geometry tests use a synthetic DICOM-RT Image object with a dedicated test pattern (`tests/data/rtimg_test_pattern.dcm`) to verify the placement and dimensions of the central and off-axis flatness ROIs.
+Flatness ROI geometry tests use a synthetic DICOM-RT Image object with a dedicated test pattern (`src/mvibeamcheck/tests/data/rtimg_test_pattern.dcm`) to verify the placement and dimensions of the central and off-axis flatness ROIs.
 
 ### End-to-end pipeline
 
-Pipeline tests process a representative DICOM-RT Image object (`tests/data/rtimg_example_anon.dcm`)
+Pipeline tests process a representative DICOM-RT Image object (`src/mvibeamcheck/tests/data/rtimg_example_anon.dcm`)
 using the example configuration and compare the computed results against known
 reference values.
 
